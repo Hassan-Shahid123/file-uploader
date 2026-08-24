@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Uploader</title>
+  </head>
+  <body>
+    <a href="/upload">Upload Files</a>
+    <div><a href="/directories">Create Directory</a></div>
+
+    <h2>Directories</h2>
+    <% if(locals.directories?.length !== 0) { %>
+      <ul>
+        <% for(const dir of directories) { %> 
+          <li><a href="/directories/<%= dir.id %>"><%= dir.name %></a>
+          </li>
+        <% } %>
+      </ul>
+    <% } else { %> 
+      <h2>Workspace is empty</h2>
+    <% } %>
+  </body>
+</html>

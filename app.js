@@ -5,6 +5,8 @@ import { fileURLToPath } from "url";
 import session from "./middleware/session.js";
 import passport from "passport";
 import "./middleware/passport.js";
+import directoriesRouter from "./routes/directoriesRouter.js";
+import filesRouter from "./routes/filesRouter.js";
 
 const app = express();
 app.set("view engine", "ejs");
@@ -20,6 +22,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 app.use("/", indexRouter);
+app.use("/directories", directoriesRouter);
+app.use("/files", filesRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, (err) => {

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contents</title>
+</head>
+<body>
+  <div><a href="/directories/<%= dirId %>/files">Upload File</a></div>
+  <% if(locals.contents?.length !== 0) { %>
+    <ul>
+      <% for(const content of contents) { %> 
+        <div>
+          <li><a href="/files/<%= content.id %>"><%= content.name %></a></li>
+        </div>
+      <% } %>
+    </ul>
+  <% } else { %> 
+    <h2>Folder is empty</h2>
+  <% } %>
+</body>
+</html>

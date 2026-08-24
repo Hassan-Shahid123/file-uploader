@@ -30,4 +30,15 @@ const register = async (req, res, next) => {
   }
 };
 
-export { register };
+
+
+const showHome = async (req, res) => {
+  const directories = await prisma.directory.findMany({
+    where: { userId: req.user.id },
+    select: { id: true, name: true },
+  });
+
+  res.render("index", { directories });
+};
+
+export { register, showHome };
