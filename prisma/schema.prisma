@@ -28,12 +28,14 @@ model Directory {
 }
 
 model File {
-  id         Int       @id @default(autoincrement())
-  name       String
-  dir        Directory @relation(fields: [dirId], references: [id])
-  dirId      Int
-  size       Int
-  uploadTime DateTime  @default(now())
+  id          Int       @id @default(autoincrement())
+  name        String
+  dir         Directory @relation(fields: [dirId], references: [id])
+  dirId       Int
+  storagePath String
+  mimeType    String
+  size        Int
+  uploadTime  DateTime  @default(now())
 }
 
 model Session {
