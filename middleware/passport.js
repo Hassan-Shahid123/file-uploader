@@ -8,23 +8,30 @@ const verify = async (email, password, done) => {
     const user = await prisma.user.findUnique({
       where: { email },
     });
+    console.log(user);
     if (!user) {
       return done(null, false);
     }
 
     const match = await bcrypt.compare(password, user.password);
+    console.log(user, match);
     if (!match) {
       return done(null, false);
     }
 
-    console.log(user);
     done(null, user);
   } catch (err) {
     done(err);
   }
 };
 
-const strategy = new LocalStrategy(verify);
+const strategy = new LocalStrategy(
+  {
+    usernameField: "email",
+    passwordField: "password",
+  },
+  verify,
+);
 passport.use(strategy);
 
 passport.serializeUser((user, done) => {
@@ -46,7 +53,7 @@ passport.deserializeUser(async (userId, done) => {
 
 const isAuthenticated = (req, res, next) => {
   if (!req.isAuthenticated()) {
-    return res.render("loggedoutPage");
+    return res.status(401).render("loggedoutPage");
   }
   next();
 };

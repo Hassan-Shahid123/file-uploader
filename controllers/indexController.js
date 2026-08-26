@@ -30,8 +30,6 @@ const register = async (req, res, next) => {
   }
 };
 
-
-
 const showHome = async (req, res) => {
   const directories = await prisma.directory.findMany({
     where: { userId: req.user.id },
@@ -41,4 +39,12 @@ const showHome = async (req, res) => {
   res.render("index", { directories });
 };
 
-export { register, showHome };
+const logOut = (req, res, next) => {
+  req.logout(err => {
+    if(err)
+      return next(err);
+    res.redirect("/login");
+  })
+}
+
+export { register, showHome, logOut };

@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma.js";
+import supabase from "../lib/supabase.js";
 
 // HELPER FUNCTION
 const calculateSize = (size) => {
@@ -23,4 +24,28 @@ const viewFileDetails = async (req, res) => {
   res.render("fileDetails", { file });
 };
 
-export { viewFileDetails };
+const downloadFile = async (req, res, next) => {
+  const fileId = parseInt(req.params.id);
+  const { storagePath, dir } = await prisma.file.findUnique({
+    where: { id: fileId, dir: { userId: req.user.id } },
+    select: {
+      storagePath: true,
+      dir: {
+        select: { userId: true },
+      },
+    },
+  });
+  if (!storagePath) return;
+
+  const { data, error } = await supabase.storage
+    .from("files")
+    .createSignedUrl(storagePath, 60, {
+      download: true,
+    });
+
+  if (error) return next(error);
+
+  res.redirect(data.signedUrl);
+};
+
+export { viewFileDetails, downloadFile };

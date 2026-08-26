@@ -6,7 +6,9 @@
     <title>File Uploader</title>
   </head>
   <body>
-    <a href="/upload">Upload Files</a>
+    <form action="/logout" method="post">
+      <button type="submit">Log out</button>
+    </form>
     <div><a href="/directories">Create Directory</a></div>
 
     <h2>Directories</h2>
@@ -15,6 +17,7 @@
         <% for(const dir of directories) { %> 
           <li><a href="/directories/<%= dir.id %>"><%= dir.name %></a>
           </li>
+          <a href="/directories/<%= dir.id %>/share">Share</a>
         <% } %>
       </ul>
     <% } else { %> 

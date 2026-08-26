@@ -1,7 +1,12 @@
 import { Router } from "express";
-import { viewFileDetails } from "../controllers/filesController.js";
+import {
+  downloadFile,
+  viewFileDetails,
+} from "../controllers/filesController.js";
+import { isAuthenticated } from "../middleware/passport.js";
 const filesRouter = Router();
 
-filesRouter.get("/:id", viewFileDetails);
+filesRouter.get("/:id", isAuthenticated, viewFileDetails);
+filesRouter.get("/:id/download", isAuthenticated, downloadFile);
 
 export default filesRouter;

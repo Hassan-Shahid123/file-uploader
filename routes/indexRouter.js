@@ -1,6 +1,6 @@
 import { Router } from "express";
 const indexRouter = Router();
-import { register, showHome } from "../controllers/indexController.js";
+import { register, showHome, logOut } from "../controllers/indexController.js";
 import passport from "passport";
 import { isAuthenticated } from "../middleware/passport.js";
 
@@ -12,7 +12,6 @@ indexRouter.get("/login", (req, res) => {
   res.render("login");
 });
 
-
 indexRouter.post("/signup", register);
 indexRouter.post(
   "/login",
@@ -21,5 +20,6 @@ indexRouter.post(
     failureRedirect: "/login",
   }),
 );
+indexRouter.post("/logout", isAuthenticated, logOut);
 
 export default indexRouter;

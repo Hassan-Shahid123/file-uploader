@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share</title>
+</head>
+<body>
+  <form action="/directories/<%= dirId %>/share" method="post">
+    <label for="days">Enter duration to share(in days) </label>
+    <input type="number" name="duration" id="days">
+    <button type="submit">OK</button>
+  </form>
+</body>
+</html>
